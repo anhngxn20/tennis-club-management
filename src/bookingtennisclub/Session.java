@@ -1,11 +1,16 @@
 package bookingtennisclub;
 
 public class Session {
+    private final String sessionId;
     private final String name;
     private final int capacity;
     private int booked;
 
-    public Session(String name, int capacity) {
+    public Session(String sessionId, String name, int capacity) {
+        if (sessionId == null || sessionId.isBlank()) {
+            throw new IllegalArgumentException("Session id must not be blank");
+        }
+
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Name must not be blank");
         }
@@ -14,9 +19,18 @@ public class Session {
             throw new IllegalArgumentException("Capacity must be positive");
         }
 
+        this.sessionId = sessionId.strip();
         this.name = name.strip();
         this.capacity = capacity;
         booked = 0;
+    }
+
+    public String getSessionId() {
+        return sessionId;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public int getAvailable() {
